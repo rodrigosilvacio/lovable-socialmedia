@@ -16,11 +16,11 @@ const checkBox = "mt-1 size-5 shrink-0 accent-primary";
 const textLink = "font-semibold text-primary underline underline-offset-2 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 /** What the person who gave Match shares with the job's author, and the status the author gave back. */
-export function MatchMaterials({ jobId, userId }: { jobId: string; userId: string }) {
+export function MatchMaterials({ jobId, userId, defaultOpen = false }: { jobId: string; userId: string; defaultOpen?: boolean }) {
   const queryClient = useQueryClient();
   const { data, isPending, isError } = useQuery(myMaterialsQuery(jobId, userId));
   const { data: profileResume } = useQuery(profileResumeQuery(userId));
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [linkedin, setLinkedin] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [removeResume, setRemoveResume] = useState(false);

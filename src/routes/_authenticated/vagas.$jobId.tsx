@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { Building2, Mail, MapPin, Phone } from "lucide-react";
+import { useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
 import { Comments } from "@/components/Comments";
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/_authenticated/vagas/$jobId")({
 const personLink = "rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 function JobPage() {
+  const [justMatched, setJustMatched] = useState(false);
   const { user } = Route.useRouteContext();
   const { jobId } = Route.useParams();
   const navigate = useNavigate();
@@ -111,8 +113,8 @@ function JobPage() {
 
         {!mine && visible ? (
           <div className="mt-6 rounded-3xl bg-card p-4 shadow-card">
-            <MatchButton jobId={job.id} userId={user.id} matched={countOf(job.matches) > 0} closed={job.status === "closed"} />
-            {countOf(job.matches) > 0 ? <MatchMaterials jobId={job.id} userId={user.id} /> : null}
+            <MatchButton jobId={job.id} userId={user.id} matched={countOf(job.matches) > 0} closed={job.status === "closed"} onMatchChange={setJustMatched} />
+            {countOf(job.matches) > 0 || justMatched ? <MatchMaterials jobId={job.id} userId={user.id} defaultOpen={justMatched} /> : null}
             <p className="mt-2 text-sm text-muted-foreground">
               Match é só uma demonstração de interesse. Apenas quem publicou a vaga vê quem deu Match.
             </p>

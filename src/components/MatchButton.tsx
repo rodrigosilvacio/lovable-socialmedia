@@ -5,15 +5,17 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { setMatch } from "@/lib/jobs";
 
-type Props = { jobId: string; userId: string; matched: boolean; closed: boolean };
+type Props = { jobId: string; userId: string; matched: boolean; closed: boolean; onMatchChange?: (matched: boolean) => void };
 
 /** One tap to show interest. Only the person who posted the job sees who tapped. */
-export function MatchButton({ jobId, userId, matched, closed }: Props) {
+export function MatchButton({ jobId, userId, matched, closed, onMatchChange }: Props) {
   const queryClient = useQueryClient();
   const toggle = useMutation({
     mutationFn: () => setMatch(jobId, userId, !matched),
     onSuccess: () => {
       toast.success(matched ? "Match desfeito." : "Match enviado! Quem publicou a vaga vai ver seu interesse.");
+      onMatchChange?.(!matched);
+      void queryClient.invalidateQueries({ queryKey: ["materials", jobId, userId] });
       return queryClient.invalidateQueries({ queryKey: ["jobs"] });
     },
     onError: () => toast.error("Não foi possível registrar o Match. Tente de novo."),

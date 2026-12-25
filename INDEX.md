@@ -190,6 +190,7 @@ Mapa dos arquivos desta exportação pública do LoungeJobs.
 - [`src/test/candidate-analysis.test.ts`](src/test/candidate-analysis.test.ts)
 - [`src/test/job-contact.test.ts`](src/test/job-contact.test.ts)
 - [`src/test/match-access.integration.test.ts`](src/test/match-access.integration.test.ts)
+- [`src/test/match-button.test.tsx`](src/test/match-button.test.tsx)
 - [`src/test/messages.test.ts`](src/test/messages.test.ts)
 - [`src/test/phase-rules.test.ts`](src/test/phase-rules.test.ts)
 - [`src/test/profile-form.test.tsx`](src/test/profile-form.test.tsx)

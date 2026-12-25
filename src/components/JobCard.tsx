@@ -5,6 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { MatchButton } from "@/components/MatchButton";
+import { MatchMaterials } from "@/components/MatchMaterials";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { ReportDialog } from "@/components/ReportDialog";
 import {
@@ -171,6 +172,7 @@ export function JobMenu({ job, userId, afterDelete }: { job: Job; userId: string
 }
 
 export function JobCard({ job, userId }: { job: Job; userId: string }) {
+  const [justMatched, setJustMatched] = useState(false);
   const mine = job.author_id === userId;
   const matches = countOf(job.matches);
   const comments = countOf(job.comments);
@@ -222,7 +224,7 @@ export function JobCard({ job, userId }: { job: Job; userId: string }) {
             {matches === 1 ? "1 Match" : `${matches} Matches`}
           </Link>
         ) : (
-          <MatchButton jobId={job.id} userId={userId} matched={matches > 0} closed={job.status === "closed"} />
+          <MatchButton jobId={job.id} userId={userId} matched={matches > 0} closed={job.status === "closed"} onMatchChange={setJustMatched} />
         )}
         <div className="flex items-center gap-1">
           <Link to="/vagas/$jobId" params={{ jobId: job.id }} hash="comentarios" className={`inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-medium text-muted-foreground ${linkFocus}`}>
@@ -233,6 +235,7 @@ export function JobCard({ job, userId }: { job: Job; userId: string }) {
           {!mine ? <SaveJobButton job={job} userId={userId} /> : null}
         </div>
       </div>
+      {!mine && (matches > 0 || justMatched) ? <MatchMaterials jobId={job.id} userId={userId} defaultOpen={justMatched} /> : null}
     </article>
   );
 }
