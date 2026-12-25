@@ -1,0 +1,10 @@
+ALTER TABLE public.direct_messages ALTER COLUMN recipient_id SET DEFAULT auth.uid();
+ALTER TABLE public.job_matches ADD COLUMN linkedin_url text, ADD COLUMN resume_path text, ADD COLUMN resume_name text;
+ALTER TABLE public.job_matches ADD CONSTRAINT match_linkedin_url CHECK(linkedin_url IS NULL OR (char_length(linkedin_url) <= 500 AND linkedin_url ~ '^https://(www\.)?linkedin\.com/in/[^[:space:]]+$'));
+ALTER TABLE public.job_matches ADD CONSTRAINT match_resume_path CHECK(resume_path IS NULL OR resume_path LIKE user_id::text || '/' || job_id::text || '/%.pdf');
+ALTER TABLE public.job_matches ADD CONSTRAINT match_resume_name CHECK(resume_name IS NULL OR char_length(resume_name) <= 180);
+GRANT UPDATE(linkedin_url, resume_path, resume_name) ON public.job_matches TO authenticated;
+CREATE POLICY "Candidates edit own Match materials" ON public.job_matches FOR UPDATE TO authenticated USING(user_id=(select auth.uid()) AND NOT (select public.is_suspended((select auth.uid())))) WITH CHECK(user_id=(select auth.uid()));
+CREATE POLICY "Participants read private resumes" ON storage.objects FOR SELECT TO authenticated USING(bucket_id='resumes' AND (name IN (SELECT resume_path FROM public.job_matches WHERE user_id=(select auth.uid()) OR job_id IN (SELECT id FROM public.jobs WHERE author_id=(select auth.uid()))) OR (storage.foldername(name))[1]=(select auth.uid())::text));
+CREATE POLICY "Candidates upload own resumes" ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='resumes' AND (storage.foldername(name))[1]=(select auth.uid())::text AND NOT (select public.is_suspended((select auth.uid()))) AND (storage.foldername(name))[2] IN (SELECT job_id::text FROM public.job_matches WHERE user_id=(select auth.uid())));
+CREATE POLICY "Candidates delete own resumes" ON storage.objects FOR DELETE TO authenticated USING(bucket_id='resumes' AND (storage.foldername(name))[1]=(select auth.uid())::text);

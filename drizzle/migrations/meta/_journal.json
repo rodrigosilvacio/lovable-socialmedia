@@ -1,0 +1,90 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798132995415,
+      "tag": "0000_create_profiles_and_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798196896119,
+      "tag": "0001_grant_owner_admin_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798197839359,
+      "tag": "0002_feed_interactions_moderation",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798198814431,
+      "tag": "0003_add_job_contact",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798199087420,
+      "tag": "0004_match_private_conversations",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798199217969,
+      "tag": "0005_match_candidate_materials",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798199337421,
+      "tag": "0006_candidate_analysis_permissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798200216157,
+      "tag": "0007_moderation_reinstate_action",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798200347187,
+      "tag": "0008_phase1_phase2_improvements",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798200365832,
+      "tag": "0009_resumes_pdf_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798202122101,
+      "tag": "0010_tighten_profile_mention_avatar_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798203923609,
+      "tag": "0011_avatars_owner_only_storage",
+      "breakpoints": true
+    }
+  ]
+}

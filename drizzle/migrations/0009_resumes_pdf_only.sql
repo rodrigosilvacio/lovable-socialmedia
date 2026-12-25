@@ -1,0 +1,2 @@
+ALTER TABLE public.job_matches DROP CONSTRAINT match_resume_path;
+ALTER TABLE public.job_matches ADD CONSTRAINT match_resume_path CHECK (resume_path IS NULL OR resume_path ~ ('^' || user_id::text || '/' || job_id::text || '/[^/]+\.pdf$'));
